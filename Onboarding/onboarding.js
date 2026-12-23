@@ -195,7 +195,7 @@ function Status({ d, setD, say }) {
       {st === 'approved' && <div style={{ marginTop: 14 }}><div className="kv"><span className="mu">Transfer limit</span><span>$50,000 per transfer</span></div><div className="kv"><span className="mu">Accounts</span><span>USD, EUR, GBP and NGN</span></div><div className="kv"><span className="mu">Cards</span><span>Virtual and physical</span></div>
         <div className="nav"><span /><a className="btn p" href="../overview/overview.html">Go to your dashboard</a></div></div>}
       {st === 'rejected' && <div style={{ marginTop: 14 }}><div className="alert e" style={{ marginTop: 0 }}><Ic n="warning" w="fill" />We could not match your registration number to the company registry. Check the number against your certificate and apply again.</div>
-        <div className="nav">{!reset ? <button className="btn" onClick={() => setReset(true)}>Start a new application</button> : <span className="row" style={{ gap: 8 }}><span className="mu sm2">This clears what you entered.</span><button className="btn" onClick={() => setReset(false)}>Cancel</button><button className="btn danger p" onClick={() => { setD(blank()); setReset(false) }}>Start again</button></span>}<a className="btn" href="mailto:support@Montra.app">Contact support</a></div></div>}</div>
+        <div className="nav">{!reset ? <button className="btn" onClick={() => setReset(true)}>Start a new application</button> : <span className="row" style={{ gap: 8 }}><span className="mu sm2">This clears what you entered.</span><button className="btn" onClick={() => setReset(false)}>Cancel</button><button className="btn danger p" onClick={() => { setD(blank()); setReset(false) }}>Start again</button></span>}<a className="btn" href="mailto:support@montra.app">Contact support</a></div></div>}</div>
 
     <div className="card"><h2 style={{ marginBottom: 6 }}><Ic n="list-checks" />Progress</h2>
       <ol className="tl" aria-label="Verification progress">{names.map((n, i) => <li key={n} className={flow[i]}><Ic n={icon[flow[i]]} w={flow[i] === 'todo' ? 'regular' : 'fill'} s={22} /><div><b>{n}</b><div className="sm2">{text[i]}</div></div></li>)}</ol></div>
@@ -234,7 +234,7 @@ function App() {
   };
   const exit = () => { setToast('Progress saved'); setTimeout(() => { location.href = '../overview/overview.html' }, 500) };
 
-  const bar = <header className="bar"><div className="logo">Montra<b>ly</b></div><div className="r">{d.status === 'draft' && <button className="lk" onClick={exit} style={{ color: 'var(--tx)' }}>Save and exit</button>}<ThemeToggle /></div></header>;
+  const bar = <header className="bar"><div className="logo">Mon<b>tra</b></div><div className="r">{d.status === 'draft' && <button className="lk" onClick={exit} style={{ color: 'var(--tx)' }}>Save and exit</button>}<ThemeToggle /></div></header>;
   if (d.status !== 'draft') return <div className="page">{bar}<main className="wiz single"><div style={{ marginBottom: 16 }}><span className="mu sm2">Business verification</span></div><Status d={d} setD={setD} say={setToast} />{toast && <div className="toast" role="status">{toast}</div>}</main></div>;
 
   const titles = [['Tell us about your business', 'We use this to set up your account and verify the company.'], ['Where is your business registered?', 'This must match your registration documents.'], ['Who runs and owns the business?', 'Regulations require us to verify these people.'], ['Upload your documents', 'Clear photos or scans are fine.'], ['Review and submit', 'Check everything before you send it for review.']];

@@ -11,12 +11,12 @@ const INIT = [
   },
   {
     c: 'EUR', n: 'EU Collections', v: 12450.75, r: 1.08, frozen: false, hist: [14, 14, 13, 15, 14, 13, 12, 13, 13, 12, 12, 12],
-    det: [['Account name', 'Northwind Studio Inc.'], ['IBAN', 'DE89 3704 0044 0532 0130 00'], ['BIC / SWIFT', 'LDGRDEFF'], ['Account type', 'Business current'], ['Supports', 'SEPA and SEPA Instant']],
+    det: [['Account name', 'Northwind Studio Inc.'], ['IBAN', 'DE89 3704 0044 0532 0130 00'], ['BIC / SWIFT', 'MNTRDEFF'], ['Account type', 'Business current'], ['Supports', 'SEPA and SEPA Instant']],
     act: [['Klarheit GmbH', 6800, 'Nov 1'], ['Atelier Roux', -2400, 'Oct 28']]
   },
   {
     c: 'GBP', n: 'UK Payouts', v: 8320.1, r: 1.27, frozen: false, hist: [6, 7, 7, 8, 7, 8, 8, 9, 8, 9, 8, 8],
-    det: [['Account name', 'Northwind Studio Inc.'], ['Sort code', '04-00-75'], ['Account number', '61840927'], ['IBAN', 'GB29 LDGR 0400 7561 8409 27'], ['Supports', 'Faster Payments and CHAPS']],
+    det: [['Account name', 'Northwind Studio Inc.'], ['Sort code', '04-00-75'], ['Account number', '61840927'], ['IBAN', 'GB02 MNTR 0400 7561 8409 27'], ['Supports', 'Faster Payments and CHAPS']],
     act: [['Brightwell Ltd', 3150, 'Oct 30'], ['Kestrel Studio', -980, 'Oct 25']]
   },
   {

@@ -30,7 +30,7 @@ const nextRun = i => {
   for (let n = 0; n < 60 && d <= TODAY; n++) { if (i.rec === 'weekly') d.setDate(d.getDate() + 7); else d.setMonth(d.getMonth() + (i.rec === 'monthly' ? 1 : 3)) }
   return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 };
-const link = i => 'pay.Montra.app/' + i.id.toLowerCase();
+const link = i => 'pay.montra.app/' + i.id.toLowerCase();
 
 /* ---- sample data ---- */
 const CUSTS = [

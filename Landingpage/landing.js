@@ -1,11 +1,11 @@
-/* Montraly landing page: the live Montra, the approval demo and the theme toggle. Plain JS, no dependencies. */
+/* Montra landing page: the live ledger, the approval demo and the theme toggle. Plain JS, no dependencies. */
 (function () {
   'use strict';
   var $ = function (s) { return document.querySelector(s); };
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var fmt = function (n) { return n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
 
-  /* ---------- the Montra ---------- */
+  /* ---------- the ledger ---------- */
   var MAX_ROWS = 7;
   var rows = $('#rows'), balance = 0, day = 5;
   var START = [
@@ -112,7 +112,7 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
 
   /* ---------- theme (same storage key as the app, so the choice carries over) ---------- */
-  var KEY = 'Montraly-theme', btn = $('#theme'), root = document.documentElement;
+  var KEY = 'Montra-theme', btn = $('#theme'), root = document.documentElement;
   function stored() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
   function effective() {
     var t = root.getAttribute('data-theme');

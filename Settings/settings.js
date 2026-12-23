@@ -50,7 +50,7 @@ function KeyForm({ onMake, close }) {
   const [n, setN] = useState(''), [sc, setSc] = useState('Read only'), [err, setErr] = useState(''), [key, setKey] = useState(null), [cp, setCp] = useState(false);
   const go = e => {
     e.preventDefault(); if (!n.trim()) return setErr('Give the key a name so you can recognise it later.');
-    const k = 'ldg_live_' + Array.from(crypto.getRandomValues(new Uint8Array(16)), x => x.toString(16).padStart(2, '0')).join(''); setKey(k); onMake({ name: n.trim(), scope: sc, tail: k.slice(-4) });
+    const k = 'mtr_live_' + Array.from(crypto.getRandomValues(new Uint8Array(16)), x => x.toString(16).padStart(2, '0')).join(''); setKey(k); onMake({ name: n.trim(), scope: sc, tail: k.slice(-4) });
   };
   if (key) return <div style={{ display: 'grid', gap: 12 }}><p style={{ margin: 0 }}><b>Copy your key now.</b> For your security we only show it once.</p><div className="code">{key}</div>
     <div className="qa" style={{ justifyContent: 'flex-end' }}><button className="btn" onClick={async () => { try { await navigator.clipboard.writeText(key); setCp(true); } catch (e) { setCp(false); } }}><Ic n="copy" />{cp ? 'Copied' : 'Copy key'}</button><button className="btn p" onClick={close}>Done</button></div></div>;
@@ -128,7 +128,7 @@ function App() {
           {tab === 'Developers' && <div className="col">
             <div className="card"><div className="row" style={{ marginBottom: 6 }}><h2><Ic n="key" />API keys</h2><button className="btn sm p" onClick={() => setModal('key')}><Ic n="plus" s={14} />Create key</button></div>
               {keys.length === 0 ? <p className="mu">No API keys yet. Create one to connect your own tools.</p> : <div className="wrap"><table><thead><tr><th>Name</th><th>Key</th><th>Access</th><th>Created</th><th>Last used</th><th className="r"><span className="sr">Actions</span></th></tr></thead><tbody>
-                {keys.map(k => <tr key={k.id}><td><b>{k.name}</b></td><td className="mu">ldg_live_••••{k.tail}</td><td>{k.scope}</td><td className="mu">{k.made}</td><td className="mu">{k.used}</td><td><div className="acts"><button className="btn sm d" onClick={() => setModal({ rev: k })}>Revoke</button></div></td></tr>)}</tbody></table></div>}</div>
+                {keys.map(k => <tr key={k.id}><td><b>{k.name}</b></td><td className="mu">mtr_live_••••{k.tail}</td><td>{k.scope}</td><td className="mu">{k.made}</td><td className="mu">{k.used}</td><td><div className="acts"><button className="btn sm d" onClick={() => setModal({ rev: k })}>Revoke</button></div></td></tr>)}</tbody></table></div>}</div>
             <div className="card"><h2 style={{ marginBottom: 4 }}><Ic n="plugs-connected" />Integrations</h2>
               {integ.map(i => <div className="line" key={i.id}><div className="ni"><span className="flag"><Ic n={i.ic} /></span><div><b>{i.n}</b><div className="mu fine">{i.d}</div></div></div>
                 <span className="ni"><span className={'pill ' + (i.on ? 'completed' : 'off')}>{i.on ? 'Connected' : 'Not connected'}</span><button className="btn sm" onClick={() => { setInteg(l => l.map(x => x.id === i.id ? { ...x, on: !x.on } : x)); say(i.on ? `${i.n} disconnected` : `${i.n} connected`, 'Settings', i.on ? `Disconnected ${i.n}` : `Connected ${i.n}`); }}>{i.on ? 'Disconnect' : 'Connect'}</button></span></div>)}</div></div>}

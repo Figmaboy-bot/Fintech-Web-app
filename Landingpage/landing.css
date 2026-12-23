@@ -1,4 +1,4 @@
-/* Montraly landing page. Colours come from ../token.css so it follows the same light/dark theme as the app. */
+/* Montra landing page. Colours come from ../token.css so it follows the same light/dark theme as the app. */
 body {
   font: 16px/1.6 'Schibsted Grotesk', Inter, system-ui, -apple-system, Segoe UI, sans-serif;
   -webkit-font-smoothing: antialiased
@@ -343,7 +343,7 @@ ol {
   color: var(--mu)
 }
 
-/* the Montra */
+/* the ledger */
 .Montra {
   margin: 0;
   background: var(--sf);
